@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>JBT invoice maker</title>
+<meta name="claude:search" content="An invoice maker for JBT Renovations. You add line items, it adds up the subtotal, VAT and total and gives each invoice the next number, then saves the invoice as a PDF. Charcoal and orange, with a form beside a live A4 preview. Also called an invoice generator, billing tool or invoicing app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1e1f);--ink:light-dark(#262729,#f1efec);--soft:light-dark(#5b5d60,#b3b1ad);--line:light-dark(#c9c9c8,#4a4b4d);--field:light-dark(#fff,#292a2c);--desk:light-dark(#e4e2df,#131415);--or:#cb6220;--btn:#b8500f;--link:light-dark(#a8480c,#f39a5f);--bad:light-dark(#b3141d,#ff9a94);--bar:#3a3b3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 OS,"Open Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:LG,"League Gothic",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:28px;margin-bottom:12px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--field);cursor:pointer}
+button.main{background:var(--btn);border-color:var(--btn);color:#fff;font-family:OB,sans-serif}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:var(--field)}
+textarea{resize:vertical;display:block;line-height:1.4}
+label{display:block}label>span{display:block;font-size:14px;color:var(--soft);margin-bottom:4px}
+[aria-invalid=true]{border:2px solid var(--bad)}
+[hidden]{display:none!important}
+header{background:var(--bar);color:#fff;padding:14px max(16px,3vw);display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+header svg{height:64px;width:auto}header h1{font-size:36px;flex:1 1 150px}
+header button{background:transparent;color:#fff;border-color:#8b8c8e}header :focus-visible{outline-color:#fff}
+#saved{background:var(--desk);padding:12px max(16px,3vw)}
+.find{display:flex;gap:12px;align-items:center;margin-bottom:10px}.find input{max-width:320px}.find span{font-size:14px;color:var(--soft);flex:none}
+#list{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 8px}
+#list button{flex:none;width:172px;text-align:left;line-height:1.35;border-color:transparent}
+#list button b{display:flex;justify-content:space-between;font-family:OB,sans-serif;font-weight:400}#list button b *{overflow:hidden;text-overflow:ellipsis}
+#list button>span{display:block;font-size:14px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list [aria-current=true]{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#form{padding:24px max(16px,3vw) 40px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+section{margin-bottom:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 112px 44px;gap:8px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.row .day{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}.row .day input{width:160px}
+.row .price{text-align:right}.row .del{padding:0;font-size:22px;line-height:1}
+.err{grid-column:1/-1;color:var(--bad);font-size:14px;margin:4px 0 0}
+.vat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0}.vat label{display:flex;align-items:center;gap:8px}
+.vat input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--btn)}.vat input[type=text]{width:76px;text-align:right}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 0;font-variant-numeric:tabular-nums}dd{margin:0;text-align:right;padding-left:20px}
+dl .t{font:32px/1.2 LG,Impact,sans-serif;border-top:2px solid var(--or);padding-top:8px;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+#view{background:var(--desk);padding:24px max(16px,3vw) 40px}
+#pages{position:sticky;top:20px;max-width:640px;margin:auto}
+#pages svg{display:block;width:100%;height:auto;background:#fff;box-shadow:0 3px 14px #0004;margin-bottom:16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--link);font-family:OB,sans-serif}
+#msg{color:var(--soft);font-size:14px;min-height:20px;margin:0 0 14px}#msg.bad{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#262729;color:#fff;border:1px solid #77787a;padding:8px 8px 8px 18px;border-radius:4px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px)}#toast button{background:transparent;color:#fff;border-color:#8b8c8e}
+#load{padding:60px 16px;text-align:center}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#pages{position:static}}
+@media(max-width:480px){header h1{flex-basis:200px}.row{grid-template-columns:minmax(0,1fr) 92px 44px}}
+</style></head><body>
+<header><svg viewBox="40 638 128 158" role="img" aria-label="JBT Renovations"><path id="mark" fill="#e0752f" fill-rule="evenodd"/></svg><h1>Invoice maker</h1>
+<button id="new" class="main" type="button" disabled>New invoice</button></header>
+<div id="saved" hidden><div class="find"><input id="q" type="search" placeholder="Find by number, client or job" aria-label="Find an invoice"><span id="count"></span></div><div id="list"></div></div>
+<p id="load">Loading your invoices…</p>
+<main hidden>
+<div id="form">
+<p id="msg" role="status"></p>
+<section><h2>Invoice</h2>
+<div class="two"><label><span>Invoice number</span><input id="number" autocomplete="off"></label><label><span>Date</span><input id="date" type="date"></label></div>
+<p class="err" id="dup" hidden style="margin:-4px 0 12px"></p>
+<label style="margin-bottom:12px"><span>Invoice for</span><input id="client" autocomplete="off" placeholder="Client name"></label>
+<label><span>Client address</span><textarea id="address" rows="3" placeholder="One part per line"></textarea></label></section>
+<section><h2>Line items</h2><div id="items"></div><button id="add" type="button">Add line item</button>
+<div class="vat"><label><input type="checkbox" id="vatOn">Add VAT at</label><input id="vatRate" type="text" inputmode="decimal" aria-label="VAT rate, percent"><span>%</span></div><p class="err" id="vatErr" hidden>Enter a VAT rate from 0 to 100.</p>
+<dl aria-live="polite"><dt class="v">Subtotal</dt><dd class="v" id="sub"></dd><dt class="v">VAT</dt><dd class="v" id="vat"></dd><dt class="t">Total</dt><dd class="t" id="total"></dd></dl></section>
+<div class="acts"><button id="pdf" class="main" type="button">Save as PDF</button><button id="copy" type="button">Copy to a new invoice</button><button id="remove" type="button">Delete</button></div>
+<details id="biz"><summary>Your business and bank details</summary><p style="margin-top:0;color:var(--soft);font-size:14px">These appear on every invoice, including older ones you open or save again.</p><div id="bizf"></div></details>
+</div>
+<div id="view"><div id="pages" aria-label="Invoice preview"></div></div>
+</main>
+<div id="toast" hidden role="status"><span></span><button type="button">Undo</button></div>
+<script src="fonts.js"></script><script src="jspdf.umd.min.js"></script><script src="logo.js"></script><script src="logic.js"></script><script src="app.js"></script>
+</body></html>
