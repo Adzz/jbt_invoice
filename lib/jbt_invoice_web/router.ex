@@ -20,5 +20,12 @@ defmodule JbtInvoiceWeb.Router do
 
     # The printable invoice
     get "/invoices/:id", InvoiceController, :show
+
+    live "/quotes", QuoteLive.Index, :index
+    live "/quotes/new", QuoteLive.Form, :new
+    live "/quotes/:id/edit", QuoteLive.Form, :edit
+
+    # The printable quote
+    get "/quotes/:id", QuoteController, :show
   end
 end

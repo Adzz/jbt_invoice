@@ -1,0 +1,71 @@
+<% pence = pence?(@quote, @parts) %>
+<div class="inv-toolbar no-print">
+  <.link navigate={~p"/quotes"} class="btn btn-ghost">Back to quotes</.link>
+  <span class="grow"></span>
+  <.link navigate={~p"/quotes/#{@quote}/edit"} class="btn">Edit</.link>
+  <button type="button" class="btn btn-primary" data-print id="print-quote">
+    Print or save as PDF
+  </button>
+</div>
+<div class="no-print">
+  <Layouts.flash_group flash={@flash} />
+</div>
+
+<div class="inv-pages" id="quote-pages" data-invoice-pages data-page-note="quote">
+  <section :for={part <- @parts} class="inv-page">
+    <div class="inv-sidebar inv-sidebar-orange"></div>
+    <div class="inv-rule" style="top:59.0pt;left:34pt;width:387.6pt"></div>
+    <img class="inv-logo q-logo" src={~p"/images/jbt-logo-white.svg"} alt="JBT Renovations" />
+
+    <div class="inv-on-dark">
+      <.line y={114.4} left={32.2} size={55.0}>QUOTE</.line>
+      <.side_block label="QUOTE NO." lines={[@quote.number]} y={216.6} />
+      <.side_block label="DATE" lines={[Format.date(@quote.issued_on)]} y={271.1} />
+      <.side_block label="ADDRESS" lines={address_lines(@business)} y={325.8} />
+      <.side_block label="CONTACT" lines={contact_lines(@business)} y={437.8} step={14.0} />
+    </div>
+
+    <.line y={80.4} left={243.8} size={18.0} class="inv-centre inv-italic">Quote for:</.line>
+    <.line y={118.6} left={243.8} size={32.0} class="inv-centre inv-orange" data-fit>
+      {@quote.client}
+    </.line>
+
+    <.line y={222.3} left={236.2} size={20.0}>DESCRIPTION</.line>
+    <.price_line y={222.3} size={20.0}>PRICE</.price_line>
+    <div class="inv-rule" style="top:230.3pt;left:236.2pt;width:325.8pt"></div>
+
+    <div class="q-rows" data-rows>
+      <div :for={paragraph <- paragraphs(part)} class={["q-row", paragraph.gap && "q-row-gap"]}>
+        <div class="q-row-text">
+          <b :if={paragraph.heading}>{paragraph.heading}</b> {paragraph.text}
+        </div>
+        <div class="q-row-price">{paragraph.price && money(paragraph.price, pence)}</div>
+      </div>
+    </div>
+
+    <div class="inv-rule" style="top:622.4pt;left:236.2pt;width:325.8pt"></div>
+    <div class="inv-rule inv-rule-orange" style="top:660.6pt;left:236.2pt;width:325.8pt"></div>
+    <div :if={part.totals} data-totals>
+      <%= if @quote.vat_enabled do %>
+        <.line y={637.3} left={236.2} size={8.0} font={:body} class="inv-light">Sub total</.line>
+        <.price_line y={637.3} size={8.0} font={:body} class="inv-light">
+          {money(part.totals.subtotal, pence)}
+        </.price_line>
+        <.line y={652.6} left={236.2} size={8.0} font={:body} class="inv-light">
+          Vat {Format.rate(@quote.vat_rate)}%
+        </.line>
+        <.price_line y={652.6} size={8.0} font={:body} class="inv-light">
+          {money(part.totals.vat, pence)}
+        </.price_line>
+      <% end %>
+      <.line y={687.3} left={236.2} size={20.0}>TOTAL</.line>
+      <.price_line y={687.3} size={20.0}>{money(part.totals.total, pence)}</.price_line>
+    </div>
+
+    <.line y={750.9} left={236.2} size={12.0}>{@business.signoff}</.line>
+    <.line y={785.6} left={236.2} size={20.0} class="inv-orange">
+      WE LOOK FORWARD TO YOUR BUSINESS
+    </.line>
+    <.line y={813.5} right={562.0} size={16.0} data-page-note>PAGE 1 OF 1</.line>
+  </section>
+</div>

@@ -1,0 +1,92 @@
+{
+  "number": "97",
+  "issued_on": "2026-12-09",
+  "client": "8 Woodfield Avenue",
+  "vat_enabled": true,
+  "vat_rate": "20",
+  "items": [
+    {
+      "kind": "section",
+      "heading": "Estimate",
+      "body": "for the construction of a two storey front extension. Works to include;"
+    },
+    {
+      "kind": "section",
+      "heading": "Utilities.",
+      "body": "Utility relocation work to suit new layout and enable construction of extension.\nDigging of all trenches for new water main, gas pipe relocation and electric mains relocation. Trenching works as required by SGN and Southern Electric.\nInstall new 25mm water main from the external meter to the boiler cupboard and connect to existing plumbing. Installed at a depth of 750mm below ground.\nSupply and install of recessed gas and electric meter boxes.\nReconnect gas supply to existing appliances.\nInstall temporary electric consumer unit and sockets for use throughout the project. Reconnect kitchen ring main and lighting.\nBack filling of trenches and making good of finished surfaces."
+    },
+    {
+      "kind": "section",
+      "heading": "Demolition.",
+      "body": "Removal of the front of the property including garage, dormer and front bay.\nDisposal of all waste."
+    },
+    {
+      "kind": "section",
+      "heading": "Groundworks.",
+      "body": "Excavate footings. Mass filled concrete trench foundations to a maximum depth of 1.2m.\nInstall engineering bricks to form cavity walls below ground.\nSolid concrete floor to all extended areas. Insulation over slab with screed finish.\nDisposal of all soil and waste.\nUnderground drainage work to connect to new rain water outlets. Connected into existing drainage."
+    },
+    {
+      "kind": "section",
+      "heading": "Walls.",
+      "body": "Construct full fill cavity walls. Concrete block external skin with insulated cavity and thermolite block inner leaf.\nBuild out external piers to form recessed feature.\nExternal render finish. Render type to be confirmed.\nRemoval of existing entrance way and side door. Block up the doorway and create a new window opening. Render and make good.\nBuild internal load bearing block work walls between front extended bedrooms and main house to form pitched ceiling shape and support the ridge steel."
+    },
+    {
+      "kind": "section",
+      "heading": "Structural works",
+      "body": "as detailed by the structural engineer.\nRemoval of load bearing walls.\nInstallations of specified pad stones and spreader beams.\nSupply and installation of all Rsjs to create an open plan lounge, lobby and dining room. Create an opening for the new staircase location.\nSteels to be installed within the floor cavity to minimise boxing in."
+    },
+    {
+      "kind": "section",
+      "heading": "First fix timber work.",
+      "body": "Install suspended timber floor with 50 x 150 c24 joists to form front bedroom floors. Board with 25mm tongue-and-groove flooring-grade chipboard.\nRemove the existing staircase and install a suspended timber floor to form a new bathroom and hallway floor.\nBuild new bathroom and hallway stud work walls.\nRelocate both back bedroom doors to new design. Block up and make good."
+    },
+    {
+      "kind": "section",
+      "heading": "Roof.",
+      "body": "Construct two equal pitched timber roofs joining into the existing main roof.\nForm internal gully and valleys where the new pitched roofs join the original roof.\nInstall structural steel ridge beams to allow for vaulted ceilings in the two front bedrooms.\nPitched roof to be insulated to warm pitched roof specification.\nRoof to be covered with natural spanish slates 250 x500 fitted with slate hooks and copper nails. Installed on breathable roofing felt and batten.\nThe remaining original front and side roofs to be stripped and re-roofed to the same specification.\nInstall steel half round guttering with steel downpipes. Colour to be decided. Upvc fascia and soffit."
+    },
+    {
+      "kind": "section",
+      "heading": "Glazing.",
+      "body": "Supply and install of double glazed aluminium windows black or grey finish.\nSupply and install four 750mm x 6000mm windows each made up of five sections. Two fixed panel sections and three fixed glazed sections. Tilt openers are an additional cost of £775 per opener.\nSupply and install two high level 1500mm x 600mm windows. Top opener with 150mm cills and trickle vents.\nSupply and install one high level 2180mm x 600mm window. Top opener with 150mm cills and trickle vents\nSupply and install one 1200mm x 1200mm bathroom window. Top opener matching original bathroom window.\n\nAll scaffolding required.\nDisposal of all waste."
+    },
+    {
+      "kind": "totals",
+      "price": "157050"
+    },
+    {
+      "kind": "section",
+      "heading": "",
+      "body": "Estimate includes all labour and materials required to complete the build to the highest standard, inspected and approved by building control.\n\nNo allowance has been made for the following;\n-Making good printed concrete. The only affected area will be in line with the artificial grass and towards the house, it is proposed that this is made good as part of relandscaping around the extension.\n-Installation of gas and electric meters.\n-Gas main work (quoted separately by 3rd party)\n-Electric mains work (quoted separately by 3rd party)\n-Installation of soakaway drain.\n-Supply and install front door\n-Supply and install of staircase\n-Removal of asbestos. (suspected in garage roof)\n-Any works beyond the structure only build."
+    },
+    {
+      "kind": "page_break"
+    },
+    {
+      "kind": "section",
+      "heading": "Estimate",
+      "body": "for additional works outside the scope of the extension work."
+    },
+    {
+      "kind": "section",
+      "heading": "Rear Main Roof.",
+      "body": "Strip original tiles felt and batten.\nRoof to be covered with natural spanish slates 250 x500 fitted with slate hooks and copper nails. Installed on breathable roofing felt and batten.\nInstall steel half round guttering with steel downpipes. Colour to be decided. Upvc fascia and soffit.\nAll scaffolding required.\nDisposal of all waste.",
+      "price": "8430"
+    },
+    {
+      "kind": "section",
+      "heading": "Lounge and dining room floor.",
+      "body": "Removal of existing timber floor throughout the ground floor excluding the kitchen.\nInstall dpm over existing concrete oversight. Insulate with 100mm celotex finish with concrete screed.",
+      "price": "8270"
+    },
+    {
+      "kind": "section",
+      "heading": "Under Floor Heating.",
+      "body": "Supply and install water underfloor heating throughout the ground floor excluding the kitchen.\nConnect to the existing combi boiler system.",
+      "price": "3220"
+    },
+    {
+      "kind": "totals"
+    }
+  ]
+}

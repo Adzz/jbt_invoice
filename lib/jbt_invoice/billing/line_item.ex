@@ -20,7 +20,12 @@ defmodule JbtInvoice.Billing.LineItem do
     line_item
     |> cast(tidy_price(attrs), [:description, :work_date, :price])
     |> change(position: position)
-    |> validate_change(:price, fn :price, price ->
+    |> validate_price()
+  end
+
+  @doc "Checks a price has no more than two decimal places and is not absurdly large."
+  def validate_price(changeset) do
+    validate_change(changeset, :price, fn :price, price ->
       cond do
         Decimal.scale(price) > 2 -> [price: "can have at most two decimal places"]
         Decimal.gt?(Decimal.abs(price), @max_price) -> [price: "is too large"]
@@ -29,14 +34,14 @@ defmodule JbtInvoice.Billing.LineItem do
     end)
   end
 
-  # Accepts prices typed as "£1,250.50" as well as "1250.50".
-  defp tidy_price(%{"price" => price} = attrs) when is_binary(price),
+  @doc "Lets prices be typed as \"£1,250.50\" as well as \"1250.50\"."
+  def tidy_price(%{"price" => price} = attrs) when is_binary(price),
     do: Map.put(attrs, "price", tidy(price))
 
-  defp tidy_price(%{price: price} = attrs) when is_binary(price),
+  def tidy_price(%{price: price} = attrs) when is_binary(price),
     do: Map.put(attrs, :price, tidy(price))
 
-  defp tidy_price(attrs), do: attrs
+  def tidy_price(attrs), do: attrs
 
   defp tidy(price) do
     price = String.replace(price, ~r/[£\s]/u, "")

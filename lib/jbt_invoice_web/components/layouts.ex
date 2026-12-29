@@ -39,10 +39,11 @@ defmodule JbtInvoiceWeb.Layouts do
       <div class="mx-auto flex max-w-4xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <.link navigate={~p"/"} class="flex items-center gap-3">
           <img src={~p"/images/jbt-logo.svg"} alt="JBT Renovations" class="h-14 w-auto" />
-          <span class="font-display text-3xl">Invoices</span>
+          <span class="font-display text-3xl">Invoices &amp; quotes</span>
         </.link>
         <nav class="flex grow items-center justify-end gap-2">
-          <.link navigate={~p"/"} class="btn btn-ghost">All invoices</.link>
+          <.link navigate={~p"/"} class="btn btn-ghost">Invoices</.link>
+          <.link navigate={~p"/quotes"} class="btn btn-ghost">Quotes</.link>
           <.link navigate={~p"/business"} class="btn btn-ghost">Business details</.link>
         </nav>
       </div>

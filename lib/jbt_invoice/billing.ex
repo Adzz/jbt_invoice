@@ -66,7 +66,8 @@ defmodule JbtInvoice.Billing do
     end
   end
 
-  defp number_value(number) do
+  @doc "The number at the end of an invoice or quote number, for sorting. -1 when there is none."
+  def number_value(number) do
     case Regex.run(~r/(\d{1,15})$/, String.trim(number || "")) do
       [_, digits] -> String.to_integer(digits)
       nil -> -1

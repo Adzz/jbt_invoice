@@ -1,33 +1,46 @@
 // The printable invoice page: splits long invoices across A4 pages and wires up the print button.
 
-// Moves the line items that don't fit on a page onto a copy of that page, and repeats
-// until every row fits. Totals stay on the last page only.
+// Moves the rows that don't fit on a page onto a copy of that page, and repeats until
+// every row fits. An invoice starts as one page. A quote starts with one page for each
+// of its parts, and each part is split separately. Totals stay on a part's last page.
 function paginate(root) {
-  let page = root.querySelector(".inv-page")
-  if (!page) return
+  for (const first of [...root.querySelectorAll(".inv-page")]) {
+    const part = [first]
+    let page = first
 
-  for (;;) {
-    const box = page.querySelector("[data-rows]")
-    const rows = [...box.children]
-    const boxTop = box.getBoundingClientRect().top
-    const limit = box.clientHeight
-    let cut = rows.findIndex(row => row.getBoundingClientRect().bottom - boxTop > limit + 0.5)
-    if (cut === -1) break
-    // A single row taller than the page still needs a page of its own.
-    if (cut === 0) cut = 1
-    if (cut >= rows.length) break
+    for (;;) {
+      const box = page.querySelector("[data-rows]")
+      const rows = [...box.children]
+      const boxTop = box.getBoundingClientRect().top
+      const limit = box.clientHeight
+      let cut = rows.findIndex(row => row.getBoundingClientRect().bottom - boxTop > limit + 0.5)
+      if (cut === -1) break
+      // A single row taller than the page still needs a page of its own.
+      if (cut === 0) cut = 1
+      if (cut >= rows.length) break
 
-    const next = page.cloneNode(true)
-    next.querySelector("[data-rows]").replaceChildren(...rows.slice(cut))
-    page.after(next)
-    page = next
+      const next = page.cloneNode(true)
+      next.querySelector("[data-rows]").replaceChildren(...rows.slice(cut))
+      page.after(next)
+      part.push(next)
+      page = next
+    }
+
+    part.forEach((p, i) => {
+      const totals = p.querySelector("[data-totals]")
+      if (totals) totals.hidden = i !== part.length - 1
+    })
   }
 
   const pages = [...root.querySelectorAll(".inv-page")]
   pages.forEach((p, i) => {
-    const last = i === pages.length - 1
-    p.querySelector("[data-totals]").hidden = !last
     const note = p.querySelector("[data-page-note]")
+    if (root.dataset.pageNote === "quote") {
+      // Quotes number every page, bottom right.
+      note.textContent = `PAGE ${i + 1} OF ${pages.length}`
+      return
+    }
+    const last = i === pages.length - 1
     note.hidden = pages.length === 1
     note.textContent = `Page ${i + 1} of ${pages.length}` + (last ? "" : ", continued on the next page")
     if (last) note.style.top = "562.9pt"

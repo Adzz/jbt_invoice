@@ -1,10 +1,11 @@
-# Loads the starting data: the business details and the invoices made before
+# Loads the starting data: the business details and the invoices and quotes made before
 # this app existed. Run with `mix run priv/repo/seeds.exs` (`mix setup` does it for you).
 #
 # It only fills in what is missing, so running it again changes nothing.
 
-alias JbtInvoice.{Billing, Repo}
+alias JbtInvoice.{Billing, Quotes, Repo}
 alias JbtInvoice.Billing.Invoice
+alias JbtInvoice.Quotes.Quote
 
 seed_data = Path.join(__DIR__, "seed_data")
 read = fn path -> path |> File.read!() |> Jason.decode!() end
@@ -19,5 +20,11 @@ end
 if not Repo.exists?(Invoice) do
   for file <- seed_data |> Path.join("invoices/*.json") |> Path.wildcard() |> Enum.sort() do
     {:ok, _} = file |> read.() |> Billing.create_invoice()
+  end
+end
+
+if not Repo.exists?(Quote) do
+  for file <- seed_data |> Path.join("quotes/*.json") |> Path.wildcard() |> Enum.sort() do
+    {:ok, _} = file |> read.() |> Quotes.create_quote()
   end
 end
