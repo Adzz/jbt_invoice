@@ -2,6 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8">
 <title>JBT invoice maker</title>
 <meta name="claude:search" content="An invoice maker for JBT Renovations. You add line items, it adds up the subtotal, VAT and total and gives each invoice the next number, then saves the invoice as a PDF. Charcoal and orange, with a form beside a live A4 preview. Also called an invoice generator, billing tool or invoicing app.">
+<link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1d1e1f);--ink:light-dark(#262729,#f1efec);--soft:light-dark(#5b5d60,#b3b1ad);--line:light-dark(#c9c9c8,#4a4b4d);--field:light-dark(#fff,#292a2c);--desk:light-dark(#e4e2df,#131415);--or:#cb6220;--btn:#b8500f;--link:light-dark(#a8480c,#f39a5f);--bad:light-dark(#b3141d,#ff9a94);--bar:#3a3b3d}
@@ -74,5 +75,5 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <div id="view"><div id="pages" aria-label="Invoice preview"></div></div>
 </main>
 <div id="toast" hidden role="status"><span></span><button type="button">Undo</button></div>
-<script src="fonts.js"></script><script src="jspdf.umd.min.js"></script><script src="logo.js"></script><script src="logic.js"></script><script src="app.js"></script>
+<script src="fonts.js"></script><script src="jspdf.umd.min.js"></script><script src="logo.js"></script><script src="logic.js"></script><script src="local.js"></script><script src="app.js"></script>
 </body></html>

@@ -120,9 +120,9 @@ $('pdf').onclick=async()=>{
   if(I.totals(cur).bad){say('Fix the amount marked in red before saving the PDF.',true);document.querySelector('[aria-invalid=true]')?.focus();return}
   if(!cur.number.trim()){say('Give this invoice a number before saving the PDF.',true);$('number').focus();return}
   if(!cur.client.trim()){say('Add who the invoice is for before saving the PDF.',true);$('client').focus();return}
-  if(!dl){say('PDFs can’t be saved from this view. Open the page in claude.ai on a computer.',true);return}
+  if(!dl){say(location.protocol==='file:'?'PDFs can’t be saved when this file is opened directly. Run “node server.js” in the project folder instead.':'PDFs can’t be saved from this view. Open the page in claude.ai on a computer.',true);return}
   const name=('JBT invoice '+cur.number+' - '+cur.client).replace(/[\\/:*?"<>|\x00-\x1f]+/g,' ').trim().slice(0,120)+'.pdf';
-  try{await dl.save({filename:name,data:makePdf()});say('PDF saved: '+name)}
+  try{const r=await dl.save({filename:name,data:makePdf()});say('PDF saved: '+(r?.path||name))}
   catch(e){if(e?.code==='declined')say('The PDF was not saved.');else if(e?.code==='rate_limited')say('A save is already waiting for your answer. Try again in a moment.',true);else say('The PDF could not be saved. Please try again.',true)}
 };
 
@@ -166,7 +166,7 @@ async function start(k){
   await fontsReady.catch(()=>{});
   claude_('downloads').then(v=>dl=v);
   db=await claude_('db');
-  if(!db){bizReady=true;drawBiz();begin();say('Invoices can’t be saved in this view. Open the page in claude.ai while signed in.',true);return}
+  if(!db){bizReady=true;drawBiz();begin();say(location.protocol==='file:'?'Invoices can’t be saved when this file is opened directly. Run “node server.js” in the project folder instead.':'Invoices can’t be saved in this view. Open the page in claude.ai while signed in.',true);return}
   const slow=setTimeout(()=>{if(!ready)$('load').textContent='Your saved invoices are taking a while to load. Check your internet connection and keep this page open.'},10000);
   const lost=()=>{clearTimeout(slow);if(ready)say('The connection to your saved invoices was lost. Reopen the page to carry on.',true);else $('load').textContent='Your saved invoices could not be loaded. Reopen the page to try again.'};
   db.doc('settings/business').onSnapshot(s=>{
