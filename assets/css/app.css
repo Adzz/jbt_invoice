@@ -156,6 +156,12 @@
 .q-rows > .q-row:first-child { margin-top: 0; }
 .q-row-text { overflow-wrap: anywhere; }
 .q-row-text b { font-weight: 700; }
+.q-terms { width: 325.8pt; height: 462pt; }
+.q-term { margin-top: 5.65pt; overflow-wrap: anywhere; }
+.q-term.q-row-gap { margin-top: 12pt; }
+.q-terms > .q-term:first-child { margin-top: 0; }
+.q-term-bullet { position: relative; padding-left: 10pt; margin-top: 4pt; }
+.q-term-bullet::before { content: "–"; position: absolute; left: 0; color: #cb6220; font-weight: 700; }
 .q-row-price { align-self: end; margin-left: -2.4pt; width: 120pt; text-align: center; }
 
 @media print {

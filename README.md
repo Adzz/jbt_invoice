@@ -66,7 +66,7 @@ Node.js is not needed. Tailwind and esbuild are downloaded as standalone program
 
 6. Open http://localhost:4000.
 
-`mix setup` loads the business details, invoices 359 and 360, and quote 97 from `priv/repo/seed_data/`. It only fills in what is missing, so it is safe to run again.
+`mix setup` loads the business details, the standard quote terms, invoices 359 and 360, and quote 97 from `priv/repo/seed_data/`. It only fills in what is missing, so it is safe to run again.
 
 ## Make an invoice
 
@@ -86,9 +86,10 @@ Your bank and contact details are under **Business details**. They print on ever
 3. Add a **section** for each piece of work. The heading prints in bold at the start of the description, so type it as you want it to read, such as `Roof.`. Each line of the description prints as its own paragraph, and an empty line leaves a bigger gap. The price is optional.
 4. A **totals** row prints the subtotal, VAT and total for the sections above it and ends the page. It adds up the section prices, or you can type one price for all of it. Add more sections and another totals row to put a second estimate in the same quote.
 5. A **new page** row ends the page without totals. Use it after notes such as what is not included.
-6. Use the arrows on each row to move it up or down. Click **Save quote**, then **Print or save as PDF**, with the same print settings as an invoice.
+6. **Terms** print on a page of their own at the end. A new quote starts with a copy of your standard terms, which you can change for that quote or put back with **Use the standard terms**. Untick **End the quote with a terms page** to leave them off. Lines starting with a dash print as a list.
+7. Use the arrows on each row to move it up or down. Click **Save quote**, then **Print or save as PDF**, with the same print settings as an invoice.
 
-Long quotes carry on to more pages by themselves, and every page is numbered. The address and contact details in the orange sidebar come from **Business details**.
+Long quotes carry on to more pages by themselves, and every page is numbered. The address and contact details in the orange sidebar come from **Business details**. Your standard quote terms are there too. Changing them only affects quotes you make afterwards.
 
 ## Where things are
 

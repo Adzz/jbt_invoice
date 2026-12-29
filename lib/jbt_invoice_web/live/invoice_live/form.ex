@@ -44,10 +44,7 @@ defmodule JbtInvoiceWeb.InvoiceLive.Form do
 
     case result do
       {:ok, invoice} ->
-        {:noreply,
-         socket
-         |> put_flash(:info, "Invoice #{invoice.number} saved")
-         |> redirect(to: ~p"/invoices/#{invoice}")}
+        {:noreply, redirect(socket, to: ~p"/invoices/#{invoice}")}
 
       {:error, _changeset} ->
         # Show the errors against the form as it was typed, rows and all.

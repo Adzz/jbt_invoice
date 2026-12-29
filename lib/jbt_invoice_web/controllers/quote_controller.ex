@@ -11,7 +11,8 @@ defmodule JbtInvoiceWeb.QuoteController do
       page_title: "Quote #{quote.number}",
       quote: quote,
       business: Billing.get_business_details(),
-      parts: Quotes.parts(quote)
+      parts: Quotes.parts(quote),
+      terms: Quotes.printed_terms(quote)
     )
   end
 end

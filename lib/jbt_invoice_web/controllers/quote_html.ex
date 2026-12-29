@@ -119,6 +119,39 @@ defmodule JbtInvoiceWeb.QuoteHTML do
     end)
   end
 
+  @doc """
+  The paragraphs of the terms page.
+
+  Each line is a paragraph, and one after an empty line gets a `:gap` above it.
+  A line starting with a dash is a `:bullet`, printed as a list item.
+  """
+  def terms_paragraphs(terms) do
+    {paragraphs, _gap} =
+      terms
+      |> String.split("\n")
+      |> Enum.map(&String.trim/1)
+      |> Enum.drop_while(&(&1 == ""))
+      |> Enum.reduce({[], false}, fn
+        "", {paragraphs, _gap} ->
+          {paragraphs, true}
+
+        text, {paragraphs, gap} ->
+          paragraph =
+            case Regex.run(~r/^[-–—•]\s*(.+)$/u, text) do
+              [_, item] -> %{text: item, gap: gap, bullet: true}
+              nil -> %{text: text, gap: gap, bullet: false}
+            end
+
+          {[paragraph | paragraphs], false}
+      end)
+
+    Enum.reverse(paragraphs)
+  end
+
+  @doc "The sheets to print: one for each part of the quote, then the terms if there are any."
+  def sheets(parts, nil), do: Enum.map(parts, &{:part, &1})
+  def sheets(parts, terms), do: sheets(parts, nil) ++ [{:terms, terms_paragraphs(terms)}]
+
   @doc "Whether any amount on the quote has pence. If none does, amounts print as whole pounds."
   def pence?(quote, parts) do
     totals = for part <- parts, part.totals, amount <- Map.values(part.totals), do: amount

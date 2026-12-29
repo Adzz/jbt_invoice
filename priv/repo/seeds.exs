@@ -14,7 +14,11 @@ details = Billing.get_business_details()
 
 if is_nil(details.company) do
   {:ok, _} =
-    Billing.update_business_details(details, read.(Path.join(seed_data, "business.json")))
+    seed_data
+    |> Path.join("business.json")
+    |> read.()
+    |> Map.put("quote_terms", File.read!(Path.join(seed_data, "quote_terms.txt")))
+    |> then(&Billing.update_business_details(details, &1))
 end
 
 if not Repo.exists?(Invoice) do

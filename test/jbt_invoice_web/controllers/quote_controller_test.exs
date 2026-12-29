@@ -72,6 +72,34 @@ defmodule JbtInvoiceWeb.QuoteControllerTest do
     assert page |> LazyHTML.query(".q-row-gap") |> Enum.count() == 4
   end
 
+  test "terms print on a last sheet of their own, without totals", %{conn: conn} do
+    page =
+      page(
+        conn,
+        [%{"kind" => "section", "body" => "Door", "price" => "100"}, %{"kind" => "totals"}],
+        %{
+          "terms_enabled" => "true",
+          "terms" => "Includes all labour.\n\nNot included;\n-Front door\n- Staircase"
+        }
+      )
+
+    assert page |> LazyHTML.query(".inv-page") |> Enum.count() == 2
+    assert page |> LazyHTML.query("[data-sheet=terms] [data-totals]") |> Enum.count() == 0
+
+    assert texts(page, "[data-sheet=terms] .q-term") ==
+             ["Includes all labour.", "Not included;", "Front door", "Staircase"]
+
+    assert texts(page, ".q-term-bullet") == ["Front door", "Staircase"]
+    assert texts(page, ".q-term.q-row-gap") == ["Not included;"]
+  end
+
+  test "a quote with its terms turned off has no terms sheet", %{conn: conn} do
+    page = page(conn, [], %{"terms" => "Includes all labour.", "terms_enabled" => "false"})
+
+    assert page |> LazyHTML.query(".inv-page") |> Enum.count() == 1
+    assert page |> LazyHTML.query("[data-sheet=terms]") |> Enum.count() == 0
+  end
+
   test "the sidebar lists the business address and contact details", %{conn: conn} do
     page = page(conn, [])
 

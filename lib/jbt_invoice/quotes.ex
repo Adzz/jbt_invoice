@@ -22,14 +22,33 @@ defmodule JbtInvoice.Quotes do
 
   def get_quote!(id), do: Quote |> preload(:items) |> Repo.get!(id)
 
-  @doc "A blank quote with the next number and today's date."
+  @doc "A blank quote with the next number, today's date and a copy of the standard terms."
   def new_quote do
+    terms = standard_terms()
+
     %Quote{
       number: next_number(),
       issued_on: NaiveDateTime.to_date(NaiveDateTime.local_now()),
-      items: []
+      items: [],
+      terms: terms,
+      terms_enabled: terms != nil
     }
   end
+
+  @doc "The standard terms from the business details, or nil when none have been written."
+  def standard_terms do
+    case String.trim(Billing.get_business_details().quote_terms || "") do
+      "" -> nil
+      terms -> terms
+    end
+  end
+
+  @doc "The terms to print on the quote's last page, or nil when it has none."
+  def printed_terms(%Quote{terms_enabled: true, terms: terms}) when is_binary(terms) do
+    if String.trim(terms) == "", do: nil, else: terms
+  end
+
+  def printed_terms(%Quote{}), do: nil
 
   def change_quote(%Quote{} = quote, attrs \\ %{}), do: Quote.changeset(quote, attrs)
 

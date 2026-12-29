@@ -97,6 +97,38 @@ defmodule JbtInvoiceWeb.QuoteLiveTest do
     refute has_element?(view, "#quote-item-2")
   end
 
+  test "a new quote starts with the standard terms, which can be changed and put back", %{
+    conn: conn
+  } do
+    {:ok, _} =
+      JbtInvoice.Billing.update_business_details(JbtInvoice.Billing.get_business_details(), %{
+        "quote_terms" => "Valid for 30 days."
+      })
+
+    {:ok, view, _html} = live(conn, ~p"/quotes/new")
+    assert view |> element("#quote_terms") |> render() =~ "Valid for 30 days."
+    assert has_element?(view, "#quote_terms_enabled[checked]")
+
+    view
+    |> form("#quote-form",
+      quote: %{client: "x", terms: "Valid for 7 days.", terms_enabled: false}
+    )
+    |> render_change()
+
+    assert view |> element("#quote_terms") |> render() =~ "Valid for 7 days."
+
+    # The "Use the standard terms" button sends the form along with its request.
+    render_change(view, "validate", %{
+      "quote" => %{"client" => "x", "terms" => "Valid for 7 days.", "reset_terms" => "true"}
+    })
+
+    assert view |> element("#quote_terms") |> render() =~ "Valid for 30 days."
+    assert has_element?(view, "#quote_terms_enabled[checked]")
+
+    view |> form("#quote-form", quote: %{terms: "Valid for 14 days."}) |> render_submit()
+    assert [%{terms: "Valid for 14 days.", terms_enabled: true}] = Quotes.list_quotes()
+  end
+
   test "saving a new quote opens the printable page", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/quotes/new")
 

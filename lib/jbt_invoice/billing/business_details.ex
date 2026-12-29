@@ -13,7 +13,8 @@ defmodule JbtInvoice.Billing.BusinessDetails do
     :account_name,
     :account_number,
     :sort_code,
-    :vat_number
+    :vat_number,
+    :quote_terms
   ]
 
   schema "business_details" do
@@ -28,6 +29,7 @@ defmodule JbtInvoice.Billing.BusinessDetails do
     field :account_number, :string
     field :sort_code, :string
     field :vat_number, :string
+    field :quote_terms, :string
 
     timestamps(type: :utc_datetime)
   end

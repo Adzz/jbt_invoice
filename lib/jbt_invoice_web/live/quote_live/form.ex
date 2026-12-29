@@ -47,10 +47,7 @@ defmodule JbtInvoiceWeb.QuoteLive.Form do
 
     case result do
       {:ok, quote} ->
-        {:noreply,
-         socket
-         |> put_flash(:info, "Quote #{quote.number} saved")
-         |> redirect(to: ~p"/quotes/#{quote}")}
+        {:noreply, redirect(socket, to: ~p"/quotes/#{quote}")}
 
       {:error, _changeset} ->
         # Show the errors against the form as it was typed, rows and all.
@@ -85,8 +82,14 @@ defmodule JbtInvoiceWeb.QuoteLive.Form do
         _ -> order
       end
 
+    params =
+      if params["reset_terms"],
+        do:
+          Map.merge(params, %{"terms" => Quotes.standard_terms() || "", "terms_enabled" => "true"}),
+        else: params
+
     params
-    |> Map.drop(["add", "move"])
+    |> Map.drop(["add", "move", "reset_terms"])
     |> Map.merge(%{"items" => items, "items_sort" => order})
   end
 
@@ -308,6 +311,33 @@ defmodule JbtInvoiceWeb.QuoteLive.Form do
             {Format.money(@grand_total)}
           </dd>
         </dl>
+
+        <h2 class="mt-10 font-display text-3xl">Terms</h2>
+        <p class="mt-1 mb-3 text-sm text-base-content/70">
+          Printed on a page of their own at the end of the quote. They start as a copy of your
+          standard terms, and changes here are for this quote only. Each line prints as its own
+          paragraph, and lines starting with a dash print as a list.
+        </p>
+        <.input field={@form[:terms_enabled]} type="checkbox" label="End the quote with a terms page" />
+        <.input
+          field={@form[:terms]}
+          type="textarea"
+          rows="12"
+          placeholder="Terms for this quote"
+          aria-label="Terms for this quote"
+        />
+        <button
+          type="button"
+          id="reset-terms"
+          name="quote[reset_terms]"
+          value="true"
+          phx-click={JS.dispatch("change")}
+          data-confirm="Replace the terms on this quote with your standard terms?"
+          class="btn btn-sm"
+        >
+          Use the standard terms
+        </button>
+        <.link navigate={~p"/business"} class="link ml-3 text-sm">Edit the standard terms</.link>
 
         <div class="mt-8 flex gap-3">
           <.button variant="primary" phx-disable-with="Saving...">Save quote</.button>

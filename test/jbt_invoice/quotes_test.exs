@@ -88,6 +88,44 @@ defmodule JbtInvoice.QuotesTest do
     end
   end
 
+  describe "terms" do
+    test "a new quote starts with a copy of the standard terms, if there are any" do
+      assert %{terms: nil, terms_enabled: false} = Quotes.new_quote()
+
+      {:ok, _} =
+        JbtInvoice.Billing.update_business_details(JbtInvoice.Billing.get_business_details(), %{
+          "quote_terms" => "Valid for 30 days.\n"
+        })
+
+      assert %{terms: "Valid for 30 days.", terms_enabled: true} = Quotes.new_quote()
+    end
+
+    test "terms print only when turned on and not blank" do
+      assert Quotes.printed_terms(saved_quote(%{})) == nil
+
+      on =
+        saved_quote(%{
+          "number" => "98",
+          "terms" => "Valid for 30 days.",
+          "terms_enabled" => "true"
+        })
+
+      assert Quotes.printed_terms(on) == "Valid for 30 days."
+
+      off =
+        saved_quote(%{
+          "number" => "99",
+          "terms" => "Valid for 30 days.",
+          "terms_enabled" => "false"
+        })
+
+      assert Quotes.printed_terms(off) == nil
+
+      blank = saved_quote(%{"number" => "100", "terms" => " ", "terms_enabled" => "true"})
+      assert Quotes.printed_terms(blank) == nil
+    end
+  end
+
   describe "saving" do
     test "form rows are saved in the order shown, without removed or empty sections" do
       quote =

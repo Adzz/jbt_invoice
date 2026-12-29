@@ -10,6 +10,8 @@ defmodule JbtInvoice.Quotes.Quote do
     field :client, :string
     field :vat_enabled, :boolean, default: true
     field :vat_rate, :decimal, default: Decimal.new("20")
+    field :terms, :string
+    field :terms_enabled, :boolean, default: false
 
     has_many :items, QuoteItem, on_replace: :delete, preload_order: [asc: :position]
 
@@ -19,7 +21,7 @@ defmodule JbtInvoice.Quotes.Quote do
   @doc false
   def changeset(quote, attrs) do
     quote
-    |> cast(attrs, [:number, :issued_on, :client, :vat_enabled, :vat_rate])
+    |> cast(attrs, [:number, :issued_on, :client, :vat_enabled, :vat_rate, :terms, :terms_enabled])
     |> update_change(:number, &trim/1)
     |> update_change(:client, &trim/1)
     |> validate_required([:number, :issued_on, :client, :vat_rate])

@@ -40,7 +40,7 @@ defmodule JbtInvoiceWeb.BusinessLive do
     <Layouts.app flash={@flash}>
       <h1 class="font-display text-4xl">Business details</h1>
       <p class="mt-2 text-base-content/70">
-        These are printed on every invoice, including ones you have already made.
+        These are printed on every invoice and quote, including ones you have already made.
       </p>
 
       <.form for={@form} id="business-form" phx-change="validate" phx-submit="save" class="mt-6">
@@ -55,6 +55,20 @@ defmodule JbtInvoiceWeb.BusinessLive do
         <.input field={@form[:account_number]} label="Bank account number" />
         <.input field={@form[:sort_code]} label="Sort code" />
         <.input field={@form[:vat_number]} label="VAT registration number" />
+
+        <h2 class="mt-8 font-display text-3xl">Standard quote terms</h2>
+        <p class="mt-1 mb-3 text-sm text-base-content/70">
+          Each new quote starts with a copy of these, which you can change for that quote.
+          Changing them here does not change quotes you have already made. Each line prints as
+          its own paragraph, an empty line leaves a bigger gap, and lines starting with a dash
+          print as a list.
+        </p>
+        <.input
+          field={@form[:quote_terms]}
+          type="textarea"
+          rows="14"
+          aria-label="Standard quote terms"
+        />
 
         <div class="mt-6">
           <.button variant="primary" phx-disable-with="Saving...">Save details</.button>
