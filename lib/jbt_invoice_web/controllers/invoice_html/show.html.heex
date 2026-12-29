@@ -1,0 +1,107 @@
+<% {address, address_size} = address_lines(@invoice.address) %>
+<% pence = pence?(@invoice, @totals) %>
+<div class="inv-toolbar no-print">
+  <.link navigate={~p"/"} class="btn btn-ghost">Back to invoices</.link>
+  <span class="grow"></span>
+  <.link navigate={~p"/invoices/#{@invoice}/edit"} class="btn">Edit</.link>
+  <button type="button" class="btn btn-primary" data-print id="print-invoice">
+    Print or save as PDF
+  </button>
+</div>
+<div class="no-print">
+  <Layouts.flash_group flash={@flash} />
+</div>
+
+<div class="inv-pages" id="invoice-pages" data-invoice-pages>
+  <section class="inv-page">
+    <div class="inv-sidebar"></div>
+    <div class="inv-rule inv-rule-orange" style="top:59.5pt;left:34pt;width:387.7pt"></div>
+    <img class="inv-logo" src={~p"/images/jbt-logo.svg"} alt="JBT Renovations" />
+
+    <div class="inv-on-dark">
+      <.line y={111.6} left={31.5} size={54.0}>INVOICE</.line>
+      <.side_field label="INVOICE NO." value={@invoice.number} y={216.0} />
+      <.side_field label="DATE" value={Format.date(@invoice.issued_on)} y={272.0} />
+      <.side_field label="PAYABLE TO" y={327.5} />
+      <.side_field label="ACCOUNT NAME" value={@business.account_name} y={350.3} />
+      <.side_field label="ACCOUNT NO" value={@business.account_number} y={394.0} />
+      <.side_field label="SORT CODE" value={@business.sort_code} y={434.0} />
+      <.side_field
+        :if={@business.vat_number not in [nil, ""]}
+        label="VAT NO"
+        value={@business.vat_number}
+        y={475.0}
+      />
+    </div>
+
+    <div class="inv-client">
+      <.line y={78.7} left={231.2} size={18.0} class="inv-centre inv-italic">Invoice for:</.line>
+      <.line y={116.6} left={231.2} size={32.0} class="inv-centre inv-orange" data-fit>
+        {@invoice.client}
+      </.line>
+      <div
+        class="inv-line inv-display inv-centre inv-address"
+        style={"top:#{Float.round(137 - address_size * 0.8675, 2)}pt;left:231.2pt;font-size:#{address_size}pt"}
+      >
+        <div :for={line <- address}>{line}</div>
+      </div>
+    </div>
+
+    <.line y={220.2} left={236.2} size={20.0}>DATE</.line>
+    <.line y={220.2} left={310.5} size={20.0}>DESCRIPTION</.line>
+    <.line y={220.2} right={551.8} size={20.0}>PRICE</.line>
+    <div class="inv-rule" style="top:230.6pt;left:236.2pt;width:325.9pt"></div>
+
+    <div class="inv-rows" data-rows>
+      <div :for={item <- printed_items(@invoice)} class="inv-row">
+        <div>{Format.date(item.work_date)}</div>
+        <div class="inv-row-description">{item.description}</div>
+        <div class="inv-row-price">{item.price && Format.money(item.price, pence: pence)}</div>
+      </div>
+    </div>
+
+    <div class="inv-rule inv-rule-orange" style="top:471.7pt;left:236.2pt;width:325.9pt"></div>
+    <div data-totals>
+      <%= if @invoice.vat_enabled do %>
+        <.line y={491.7} left={382.5} size={8.0} font={:body} class="inv-italic">Sub total</.line>
+        <.line y={491.7} right={551.8} size={8.0} font={:body} class="inv-italic">
+          {Format.money(@totals.subtotal, pence: pence)}
+        </.line>
+        <.line y={506.5} left={382.5} size={8.0} font={:body} class="inv-italic">
+          Vat {Format.rate(@invoice.vat_rate)}%
+        </.line>
+        <.line y={506.5} right={551.8} size={8.0} font={:body} class="inv-italic">
+          {Format.money(@totals.vat, pence: pence)}
+        </.line>
+      <% end %>
+      <div class="inv-rule inv-rule-orange" style="top:520.3pt;left:363.8pt;width:198.3pt"></div>
+      <.line y={547.3} left={382.5} size={20.0}>TOTAL</.line>
+      <.line y={547.3} right={551.8} size={20.0}>
+        {Format.money(@totals.total, pence: pence)}
+      </.line>
+    </div>
+    <.line
+      y={491.7}
+      right={562.1}
+      size={8.0}
+      font={:body}
+      class="inv-italic"
+      data-page-note
+      hidden
+    >
+      Page
+    </.line>
+
+    <.line y={698.9} left={236.2} size={20.0} class="inv-orange">
+      THANK YOU FOR YOUR BUSINESS
+    </.line>
+    <.line y={717.4} left={236.2} size={14.5}>{@business.signoff}</.line>
+    <div class="inv-rule inv-rule-orange" style="top:732.3pt;left:236.2pt;width:325.9pt"></div>
+    <.line y={765.4} left={236.2} size={12.0} class="inv-orange">{@business.company}</.line>
+    <.line y={779.7} left={236.2} size={12.0}>{@business.address_line1}</.line>
+    <.line y={794.0} left={236.2} size={12.0}>{@business.address_line2}</.line>
+    <.line y={779.7} left={359.7} size={12.0}>{@business.phone}</.line>
+    <.line y={794.0} left={359.7} size={12.0}>{@business.email}</.line>
+    <.line y={794.0} left={468.0} size={12.0}>{@business.website}</.line>
+  </section>
+</div>

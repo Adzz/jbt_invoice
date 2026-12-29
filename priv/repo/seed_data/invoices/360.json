@@ -1,0 +1,11 @@
+{
+  "number": "360",
+  "issued_on": "2026-12-24",
+  "client": "Leapfrog Nursery",
+  "address": "Portsmouth, UK",
+  "vat_enabled": true,
+  "vat_rate": "20",
+  "line_items": [
+    {"description": "Ceiling repair", "price": "400"}
+  ]
+}

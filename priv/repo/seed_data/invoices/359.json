@@ -1,0 +1,12 @@
+{
+  "number": "359",
+  "issued_on": "2026-12-22",
+  "client": "Leapfrog Nursery",
+  "address": "",
+  "vat_enabled": true,
+  "vat_rate": "20",
+  "line_items": [
+    {"description": "Building work", "price": "1300"},
+    {"description": "", "price": "780"}
+  ]
+}
