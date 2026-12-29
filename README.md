@@ -48,13 +48,13 @@ Node.js is not needed. Tailwind and esbuild are downloaded as standalone program
 2. Check they are there. Homebrew keeps this PostgreSQL's commands in their own folder, so use the full path:
 
        elixir --version
-       $(brew --prefix postgresql@18)/bin/pg_isready
+       $(brew --prefix postgresql@18)/bin/pg_isready -p 5433
 
    `pg_isready` should say the server is accepting connections.
 
-3. The app logs in to the database as the user `postgres` with the password `postgres` on `localhost` (see `config/dev.exs`). Homebrew's PostgreSQL does not come with that login, so add it:
+3. The app logs in to the database as the user `postgres` with the password `postgres` on `localhost`, port `5433` (see `config/dev.exs`). Homebrew's PostgreSQL does not come with that login, so add it:
 
-       $(brew --prefix postgresql@18)/bin/psql -d postgres -c "create role postgres with superuser login password 'postgres'"
+       $(brew --prefix postgresql@18)/bin/psql -p 5433 -d postgres -c "create role postgres with superuser login password 'postgres'"
 
 4. Install the packages, create the database and load the starting data. If it asks to install Hex or Rebar, the Elixir package tools, answer yes:
 

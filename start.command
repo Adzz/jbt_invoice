@@ -8,6 +8,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 POSTGRES="postgresql@18"
+# The port the app expects PostgreSQL on (see config/dev.exs).
+DB_PORT="5433"
 ELIXIR_NEEDED="1.15"
 URL="http://localhost:4000"
 
@@ -51,26 +53,26 @@ fi
 # Homebrew does not put this version's commands on the PATH, so point at them directly.
 pg_bin="$(brew --prefix "$POSTGRES")/bin"
 
-if ! "$pg_bin/pg_isready" -q -h localhost; then
+if ! "$pg_bin/pg_isready" -q -h localhost -p "$DB_PORT"; then
   brew services start "$POSTGRES"
   printf 'Waiting for PostgreSQL to start'
   for _ in $(seq 1 30); do
-    if "$pg_bin/pg_isready" -q -h localhost; then break; fi
+    if "$pg_bin/pg_isready" -q -h localhost -p "$DB_PORT"; then break; fi
     printf '.'
     sleep 1
   done
   echo
 fi
 
-if ! "$pg_bin/pg_isready" -q -h localhost; then
-  stop "PostgreSQL did not start. See what went wrong with: brew services info $POSTGRES"
+if ! "$pg_bin/pg_isready" -q -h localhost -p "$DB_PORT"; then
+  stop "PostgreSQL is not answering on port $DB_PORT. Check it is running and set to that port (port = $DB_PORT in postgresql.conf). See the service with: brew services info $POSTGRES"
 fi
-echo "PostgreSQL is running"
+echo "PostgreSQL is running on port $DB_PORT"
 
 # The app logs in to the database as "postgres" (see config/dev.exs). Homebrew's
 # PostgreSQL starts with only a login named after this Mac's user, so add it once.
-if ! PGPASSWORD=postgres "$pg_bin/psql" -h localhost -U postgres -d postgres -tAc "select 1" >/dev/null 2>&1; then
-  if ! "$pg_bin/psql" -h localhost -d postgres -v ON_ERROR_STOP=1 -q \
+if ! PGPASSWORD=postgres "$pg_bin/psql" -h localhost -p "$DB_PORT" -U postgres -d postgres -tAc "select 1" >/dev/null 2>&1; then
+  if ! "$pg_bin/psql" -h localhost -p "$DB_PORT" -d postgres -v ON_ERROR_STOP=1 -q \
     -c "create role postgres with superuser login password 'postgres'"; then
     stop "Could not create the database login the app uses. Check the login in config/dev.exs matches your PostgreSQL."
   fi
